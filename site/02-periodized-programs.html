@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 Periodized Programs - AI for Personal Trainers</title>
+<style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        line-height: 1.6;
+        color: #1a1a2e;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background: #ffffff;
+    }
+    header {
+        border-bottom: 2px solid #1a1a2e;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+    }
+    h1 { font-size: 2rem; margin-bottom: 10px; }
+    h2 { font-size: 1.5rem; margin-top: 30px; margin-bottom: 15px; border-bottom: 1px solid #e2e2e2; padding-bottom: 8px; }
+    h3 { font-size: 1.25rem; margin-top: 25px; margin-bottom: 10px; }
+    p { margin-bottom: 15px; }
+    code { background: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; }
+    pre { background: #f4f4f4; padding: 15px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: transparent; padding: 0; }
+    blockquote { border-left: 4px solid #1a1a2e; margin: 0; padding-left: 20px; font-style: italic; color: #4a4a5a; }
+    ul, ol { margin-bottom: 15px; padding-left: 25px; }
+    li { margin-bottom: 8px; }
+    .nav { margin-bottom: 30px; padding: 15px; background: #f8f8f8; border-radius: 6px; }
+    .nav a { text-decoration: none; color: #1a1a2e; margin-right: 20px; }
+    .nav a:hover { text-decoration: underline; }
+    footer { margin-top: 50px; padding-top: 20px; border-top: 1px solid #e2e2e2; font-size: 0.85rem; color: #666; }
+    .print-card { border: 1px solid #ccc; padding: 20px; margin: 20px 0; background: #fff; }
+</style>
+</head>
+<body>
+<header>
+    <nav class="nav">
+        <strong>AI for Personal Trainers</strong><br>
+        <a href="index.html">Home</a> |
+        <a href="01-getting-started.html">1. Getting Started</a> |
+        <a href="02-periodized-programs.html">2. Periodized Programs</a> |
+        <a href="03-client-checkins-progress.html">3. Check-Ins & Progress</a> |
+        <a href="04-social-content.html">4. Social Content</a> |
+        <a href="05-privacy-templates.html">5. Templates & Cards</a>
+    </nav>
+</header>
+
+<h1>Building Periodized Programs with AI</h1>
+<p>Periodization is the systematic planning of athletic or fitness training. The goal is to peak for specific dates (competitions, photo shoots, client milestones) while avoiding burnout and overuse injuries. This chapter shows how AI can help you design mesocycles, microcycles, and individual sessions — and how to keep the AI output aligned with established training theory.</p>
+<h2>The Three-Month Rule (General Mesocycle)</h2>
+<p>Most trainers program in mesocycles of 4–12 weeks. A typical structure:</p>
+<ul>
+<li><strong>Hypertrophy phase (4–6 weeks):</strong> Higher volume, moderate intensity. Builds work capacity and muscle mass.</li>
+<li><strong>Strength phase (3–4 weeks):</strong> Lower volume, higher intensity. Increases absolute strength.</li>
+<li><strong>Peak/ deload (1–2 weeks):</strong> Taper volume, maintain intensity. Prepares the athlete for a test or competition.</li>
+</ul>
+<p>AI can help you fill in the details for each phase, but the overall structure should reflect your judgment about the client’s timeline, recovery capacity, and goals.</p>
+<h2>Copy-Paste Prompt: 12-Week Upper-Body Mesocycle</h2>
+<pre><code>**Prompt:** Act as a certified strength and conditioning specialist. I’m designing a 12-week upper-body mesocycle for an intermediate female client, 32 years old, training 3 days per week (Mon/Wed/Fri). Current bench press: 135 lb × 8. Current row: 110 lb × 8. Goal: Add 20 lb to bench press by week 12 while maintaining pain-free shoulder movement. Include:
+
+1. A weekly breakdown (week 1–4: hypertrophy, week 5–8: strength, week 9–12: peak/deload)
+2. For each week: exercise selection, sets, reps, RPE targets, and rest intervals
+3. Progressive overload method (double progression, top-set doubles, or weekly % increase)
+4. One built-in deload week
+5. Two shoulder-safe exercise substitutions if the client reports pain
+6. A simple auto-regulatory RPE scale guide the client can reference during sessions
+</code></pre>
+<p>Run this prompt, then iterate. The first output will rarely be perfect — adjust the RPE targets, swap exercises, or change the progression scheme based on what you know about the client’s history and preferences. Use the AI output as a skeleton you flesh out, not a final plan you hand over unchanged.</p>
+<h2>Weekly Undulating Periodization (WUP)</h2>
+<p>Some trainers prefer undulating periodization within each week — varying volume and intensity day-to-day rather than block-by-block. Example for a 3-day-per-week upper-body split:</p>
+<ul>
+<li><strong>Day A (Monday):</strong> Hypertrophy focus — 3 sets × 10–12 reps RPE 7–8</li>
+<li><strong>Day B (Wednesday):</strong> Strength focus — 4 sets × 5–6 reps RPE 8</li>
+<li><strong>Day C (Friday):</strong> Power/explosive focus — 3 sets × 3–5 reps at 60% 1RM, RPE 7</li>
+</ul>
+<p>AI can generate the specific weights and RPE targets for each day given your client’s known numbers. Try this prompt:</p>
+<pre><code>**Prompt:** Generate a 4-week undulating periodization schedule for a client training 3 days per week (upper-body focus). Current 1RM bench press: 185 lb, 1RM row: 165 lb. Training days: Mon/Wed/Fri. Use weekly variation: Week 1 is hypertrophy (8–10 reps), Week 2 is strength (5 reps), Week 3 is power (3 reps at 60% 1RM), Week 4 is deload (reduced volume). Provide specific sets/reps/RPE for each session.
+</code></pre>
+<h2>Auto-Regulatory Progression (RPE-Based)</h2>
+<p>If you don’t want to prescribe exact weights every session (which can be rigid if the client’s sleep, stress, or nutrition fluctuates), use RPE (Rate of Perceived Exertion) targets. The most common framework:</p>
+<ul>
+<li><strong>RPE 7:</strong> Could have done 2–3 more reps with good form</li>
+<li><strong>RPE 8:</strong> Could have done 1–2 more reps with good form</li>
+<li><strong>RPE 9:</strong> Could have done 1 more rep with good form (near failure)</li>
+<li><strong>RPE 10:</strong> Absolute failure</li>
+</ul>
+<p>AI can help you write the RPE guidance your clients will actually use. Here’s a prompt:</p>
+<pre><code>**Prompt:** Write a one-page client-facing RPE guide for strength training. Explain the 1–10 scale in plain English, with examples of what RPE 7, 8, and 9 feel like during a set of 8 reps on bench press. Include a simple self-check the client can perform mid-set (“Can I do 2 more reps with good form?”). Keep it to under 200 words, friendly tone, no jargon beyond RPE.
+</code></pre>
+<p>Run it, print the result, and give it to your client. It’s a small thing, but clear RPE communication reduces the “how hard was that?” confusion that wastes coaching time.</p>
+<h2>Common Periodization Mistakes (and How AI Can Help Avoid Them)</h2>
+<ol>
+<li><strong>Too much volume too soon.</strong> AI can review your planned sets/reps and flag if volume increases &gt;10% week-over-week, which is a common injury catalyst.</li>
+<li><strong>No deload built in.</strong> Ask the AI: “Review this 8-week mesocycle and tell me where I should insert a deload week based on the volume load.” It won’t be perfect, but it will surface what you might overlook.</li>
+<li><strong>Stale exercise selection.</strong> Periodically prompt: “Given this client’s 6-month history, suggest 3 exercise substitutions that maintain the training stimulus but reduce shoulder stress.” This keeps programs fresh without reinventing the wheel each cycle.</li>
+</ol>
+<h2>Local-First Prompt Library</h2>
+<p>Save each useful prompt you create. Store them in a folder on your computer (not in a SaaS product you don’t own). Over time you’ll build a prompt library that’s uniquely tailored to your training style and client demographics. This is your intellectual property — protect it like you’d protect your program designs.</p>
+<hr />
+<p><em>Copyright (c) 2026 Asdale Dynamics, LLC. This guide is free to read and share non-commercially. Commercial redistribution requires permission.</em></p>
+
+<footer>
+    <p>Copyright (c) 2026 Asdale Dynamics, LLC. Published by Asdale Dynamics, LLC.</p>
+</footer>
+</body>
+</html>

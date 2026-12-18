@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 Client Checkins Progress - AI for Personal Trainers</title>
+<style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        line-height: 1.6;
+        color: #1a1a2e;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background: #ffffff;
+    }
+    header {
+        border-bottom: 2px solid #1a1a2e;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+    }
+    h1 { font-size: 2rem; margin-bottom: 10px; }
+    h2 { font-size: 1.5rem; margin-top: 30px; margin-bottom: 15px; border-bottom: 1px solid #e2e2e2; padding-bottom: 8px; }
+    h3 { font-size: 1.25rem; margin-top: 25px; margin-bottom: 10px; }
+    p { margin-bottom: 15px; }
+    code { background: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; }
+    pre { background: #f4f4f4; padding: 15px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: transparent; padding: 0; }
+    blockquote { border-left: 4px solid #1a1a2e; margin: 0; padding-left: 20px; font-style: italic; color: #4a4a5a; }
+    ul, ol { margin-bottom: 15px; padding-left: 25px; }
+    li { margin-bottom: 8px; }
+    .nav { margin-bottom: 30px; padding: 15px; background: #f8f8f8; border-radius: 6px; }
+    .nav a { text-decoration: none; color: #1a1a2e; margin-right: 20px; }
+    .nav a:hover { text-decoration: underline; }
+    footer { margin-top: 50px; padding-top: 20px; border-top: 1px solid #e2e2e2; font-size: 0.85rem; color: #666; }
+    .print-card { border: 1px solid #ccc; padding: 20px; margin: 20px 0; background: #fff; }
+</style>
+</head>
+<body>
+<header>
+    <nav class="nav">
+        <strong>AI for Personal Trainers</strong><br>
+        <a href="index.html">Home</a> |
+        <a href="01-getting-started.html">1. Getting Started</a> |
+        <a href="02-periodized-programs.html">2. Periodized Programs</a> |
+        <a href="03-client-checkins-progress.html">3. Check-Ins & Progress</a> |
+        <a href="04-social-content.html">4. Social Content</a> |
+        <a href="05-privacy-templates.html">5. Templates & Cards</a>
+    </nav>
+</header>
+
+<h1>Client Check-Ins and Progress Tracking</h1>
+<p>The best program is useless if you can’t track whether it’s working. Most trainers either spend hours in spreadsheets or skip tracking entirely. This chapter shows how AI can help you write efficient check-in messages, parse client responses into structured data, and maintain progress records without a single spreadsheet formula.</p>
+<h2>The Check-In Cadence</h2>
+<p>A sustainable rhythm for most clients:</p>
+<ul>
+<li><strong>Weekly (text/email):</strong> 3–5 questions, 5 minutes to complete</li>
+<li><strong>Bi-weekly (video/voice):</strong> 15-minute call to review form, discuss barriers</li>
+<li><strong>Monthly (written report):</strong> Progress summary, program adjustments, next-block preview</li>
+</ul>
+<p>AI can draft the weekly questions, summarize bi-weekly call notes, and generate the monthly report from your raw inputs.</p>
+<h2>Copy-Paste Prompt: Weekly Check-In Template</h2>
+<pre><code>**Prompt:** Write a weekly check-in template for a strength/hypertrophy client. Include:
+1. Training adherence (0–7 sessions completed)
+2. Sleep quality (1–5 scale)
+3. Stress level (1–5 scale)
+4. Joint pain/soreness (body map with 1–10 pain scale)
+5. Motivation (1–5 scale)
+6. One open-ended question about barriers or wins
+Keep it under 200 words. Friendly, non-judgmental tone. Format so the client can reply with numbers and short answers.
+</code></pre>
+<p>Run this, save the output as your master template, and customize the questions per client (e.g., add “morning heart rate” for clients doing cardio, or “calorie adherence” for fat-loss clients).</p>
+<h2>Parsing Client Responses</h2>
+<p>Clients rarely reply in perfect structure. They might say: “Did 3 sessions this week, sleep was terrible (woke up 3x/night), stress is 8/10 because of work deadline, left knee is achy after lunges maybe 4/10, motivation dropped to 2.”</p>
+<p>You can feed that raw text into AI and get structured output:</p>
+<pre><code>**Prompt:** Parse this client check-in response into structured JSON:
+{
+  &quot;sessions_completed&quot;: integer,
+  &quot;sleep_quality&quot;: integer (1-5),
+  &quot;stress_level&quot;: integer (1-5),
+  &quot;pain_notes&quot;: [{&quot;body_part&quot;: string, &quot;pain_level&quot;: integer (1-10), &quot;notes&quot;: string}],
+  &quot;motivation&quot;: integer (1-5),
+  &quot;barriers&quot;: string
+}
+
+Response: &quot;Did 3 sessions this week, sleep was terrible (woke up 3x/night), stress is 8/10 because of work deadline, left knee is achy after lunges maybe 4/10, motivation dropped to 2.&quot;
+</code></pre>
+<p>This gives you structured data you can append to a local file (JSON, CSV, or plain text) — no spreadsheet needed. You maintain a running log file per client on your own device, fully offline.</p>
+<h2>Monthly Progress Report</h2>
+<p>At the end of each mesocycle, you want to show the client what changed. AI can write the narrative from your raw numbers:</p>
+<pre><code>**Prompt:** Write a monthly progress summary for a client. Input data:
+- Month: 1 (weeks 1–4)
+- Bench press: 135×8 → 145×8
+- Row: 110×8 → 120×8
+- Bodyweight: 162 → 160 lb
+- Waist: 33 → 32 in
+- Sessions completed: 11/12
+- Average sleep: 3.2/5
+- Average stress: 3.8/5
+- Noted left shoulder discomfort week 3, resolved with substitution
+
+Tone: encouraging, objective, 200–300 words. Highlight wins, acknowledge challenges, preview next month’s focus. No medical claims.
+</code></pre>
+<p>The output is a professional-looking report you can email or print. It takes 2 minutes to generate instead of 30 minutes to write.</p>
+<h2>Local Progress Log (No Spreadsheet Required)</h2>
+<p>Create a folder on your computer: <code>/Clients/Initials_ProgramName/</code></p>
+<p>Inside, keep three files:
+- <code>checkins.md</code> — weekly responses (raw + parsed)
+- <code>metrics.txt</code> — key numbers (date, exercise, weight, reps, RPE)
+- <code>reports.md</code> — monthly summaries</p>
+<p>Example <code>metrics.txt</code>:</p>
+<pre><code>2026-01-07 | Bench Press | 135 | 8 | RPE 8
+2026-01-09 | Row | 110 | 8 | RPE 7
+2026-01-14 | Bench Press | 140 | 8 | RPE 8
+</code></pre>
+<p>You can ask AI to analyze this log at any time:</p>
+<pre><code>**Prompt:** Analyze this training log and summarize strength trends, volume trends, and any red flags (pain, missed sessions, RPE creep). Log content: [paste metrics.txt]
+</code></pre>
+<p>This is your “spreadsheet” — a plain text file you own, version, and control. No cloud, no subscription, no vendor lock-in.</p>
+<h2>Check-In Automation (If You Want It)</h2>
+<p>If you use a local AI (like Ollama, LM Studio, or a self-hosted model), you can write a simple script that:
+1. Sends the weekly check-in template via email/SMS
+2. Receives the reply
+3. Parses it with the JSON prompt above
+4. Appends to the client’s <code>checkins.md</code> and <code>metrics.txt</code></p>
+<p>This is optional. Many trainers prefer the manual copy-paste approach because it keeps them connected to the client’s voice. Do what fits your workflow — the goal is recovered time, not maximum automation.</p>
+<h2>Red Flags to Watch For</h2>
+<p>AI can help you catch patterns you might miss. Monthly, prompt:</p>
+<pre><code>**Prompt:** Review this client’s last 4 weeks of check-ins and metrics. Flag any of:
+- &gt;2 missed sessions per week
+- Sleep average &lt;2.5/5
+- Stress average &gt;4/5
+- Any joint pain &gt;5/10 on 2+ consecutive weeks
+- RPE consistently &gt;9 on main lifts
+- Motivation &lt;2/5 for 2+ weeks
+
+Return a bullet list of concerns and one recommended action per concern.
+</code></pre>
+<p>This is your early-warning system. It doesn’t replace your coaching judgment — it ensures you don’t miss signals buried in a month of scattered messages.</p>
+<hr />
+<p><em>Copyright (c) 2026 Asdale Dynamics, LLC. This guide is free to read and share non-commercially. Commercial redistribution requires permission.</em></p>
+
+<footer>
+    <p>Copyright (c) 2026 Asdale Dynamics, LLC. Published by Asdale Dynamics, LLC.</p>
+</footer>
+</body>
+</html>
